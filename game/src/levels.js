@@ -1,0 +1,61 @@
+// STEPWORDS levels: five word ladders, easy to brutal.
+// Each level: climb from `start` to `target`, changing exactly one letter
+// per step, each step a real word. `par` is the shortest ladder length
+// (verified by BFS over dictionary.js at build time). Beat par for 3 stars.
+export const LEVELS = [
+  {
+    name: 'First Steps',
+    blurb: 'Warm up your ladder legs. Cold to warm in four moves.',
+    length: 4,
+    start: 'COLD',
+    target: 'WARM',
+    par: 4,
+    seconds: 90,
+    rackSize: 7,
+    hints: 2,
+  },
+  {
+    name: 'Head to Tail',
+    blurb: 'From the front of the beast to the back of it.',
+    length: 4,
+    start: 'HEAD',
+    target: 'TAIL',
+    par: 5,
+    seconds: 100,
+    rackSize: 7,
+    hints: 2,
+  },
+  {
+    name: 'Fish to Wolf',
+    blurb: 'Turn a fish into a wolf. Nine moves through deep water.',
+    length: 4,
+    start: 'FISH',
+    target: 'WOLF',
+    par: 9,
+    seconds: 170,
+    rackSize: 7,
+    hints: 2,
+  },
+  {
+    name: 'Dream to Sleep',
+    blurb: 'Five letters now. Drift from a dream into sleep.',
+    length: 5,
+    start: 'DREAM',
+    target: 'SLEEP',
+    par: 6,
+    seconds: 120,
+    rackSize: 7,
+    hints: 2,
+  },
+  {
+    name: 'Black to White',
+    blurb: 'The final climb. No easy middle, no mercy.',
+    length: 5,
+    start: 'BLACK',
+    target: 'WHITE',
+    par: 8,
+    seconds: 150,
+    rackSize: 7,
+    hints: 1,
+  },
+];

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEPWORDS — climb the word ladder, one letter at a time</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f59e0b'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23451a03'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- ============ START ============ -->
+  <section id="screen-start" class="screen">
+    <div class="hero">
+      <img class="hero-img" src="assets/hero.png" alt="Letter tiles climbing from COLD to WARM" onerror="this.remove()">
+      <h1>STEP<span class="accent">WORDS</span></h1>
+      <p class="tagline">Climb the word ladder, one letter at a time — and every step costs a tile.</p>
+    </div>
+
+    <div class="panel howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><b>Each level gives you two words</b> — a start and a target. Climb from one to the other.</li>
+        <li><b>Change exactly ONE letter per step</b> — and every step must be a real word. COLD → CORD → WORD → WARD → WARM.</li>
+        <li><b>The twist: letters cost tiles.</b> The new letter must come from your rack of 7 tiles. Spend it, and a fresh tile is drawn. No tile for the letter you need? <b>Wild climb:</b> spend any 2 tiles instead — you are never stuck.</li>
+        <li><b>Score:</b> each step pays 10 + twice the new letter's value (rare letters pay more). Finish under par and with time to spare for a big bonus. 3 stars if you beat par without a hint.</li>
+        <li><b>Stuck?</b> A hint shows the next rung (−15 pts). Undo refunds your tile. The clock is real — beat it.</li>
+      </ol>
+      <p class="controls"><b>Controls:</b> click a letter slot, then click a rack tile — or just type the letter. <b>Enter</b> climbs, <b>←→</b> move along the word, <b>Backspace</b> restores a letter. Mouse works for everything.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Pick a ladder</h2>
+      <div id="level-list" class="level-list"></div>
+      <p id="best-total" class="best-total"></p>
+    </div>
+
+    <button id="btn-mute" class="ghost-btn">🔊 Sound on</button>
+    <p class="foot">STEPWORDS — an original word game. No network, no install, plays offline. Made for the make.fun word-game bounty.</p>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="screen hidden">
+    <header class="play-head">
+      <div>
+        <h2 id="play-level-name">Level 1</h2>
+        <p id="play-target" class="target-line"></p>
+      </div>
+      <div class="hud">
+        <span id="play-timer" class="timer">2:30</span>
+        <span id="play-score" class="pill">Score 0</span>
+        <span id="play-steps" class="pill">Steps 0 / par 4</span>
+        <span id="play-hints" class="pill">Hints left: 2</span>
+      </div>
+    </header>
+
+    <div class="play-grid">
+      <div class="panel ladder-panel">
+        <h3>Your ladder</h3>
+        <div id="ladder" class="ladder"></div>
+      </div>
+
+      <div class="panel build-panel">
+        <h3>Build your next step</h3>
+        <div id="editor" class="editor"></div>
+        <p id="feedback" class="feedback info">Pick a letter, then a tile!</p>
+        <div class="actions">
+          <button id="btn-submit" class="primary-btn">Climb ⬆ (Enter)</button>
+          <button id="btn-hint" class="action-btn">Hint −15</button>
+          <button id="btn-undo" class="action-btn">Undo</button>
+          <button id="btn-redraw" class="action-btn">Redraw rack −15</button>
+          <button id="btn-quit" class="ghost-btn">Quit to menu</button>
+        </div>
+        <h3>Your rack — spend a tile to change a letter</h3>
+        <div id="rack" class="rack"></div>
+        <p class="rack-note">Click a rack tile to put its letter in the selected slot — or just type any letter. Rare letters (J, X, Q, Z) are worth more points when you climb with them. No tile for the letter you need? A wild climb spends any 2 tiles instead.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ END ============ -->
+  <section id="screen-end" class="screen hidden">
+    <div class="panel end-panel">
+      <img class="end-img" src="assets/summit.png" alt="A ladder to the summit" onerror="this.remove()">
+      <h2 id="end-title">Level complete!</h2>
+      <div id="end-stars" class="stars">★★★</div>
+      <ul id="end-lines" class="end-lines"></ul>
+      <div class="actions">
+        <button id="btn-next" class="primary-btn">Next level</button>
+        <button id="btn-replay" class="action-btn">Replay level</button>
+        <button id="btn-menu" class="ghost-btn">Menu</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
